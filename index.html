@@ -1,0 +1,2221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Espanhol — Aula 5 (AEE): Pronombres Personales</title>
+
+<!-- =========================================================
+     ✅ AULA 5 — PRONOMBRES PERSONALES (AEE)
+     - 3 páginas (A4 landscape)
+     - Interativo + didático + lúdico
+     - Mantém padrão Falange (registro, cards, overlays, certificado)
+========================================================= -->
+
+<style>
+/* =========================================================
+   0) VARIÁVEIS (padrão Falange)
+   ========================================================= */
+:root{
+  --paper:#f3f4df;
+  --blue:#3aa0e6;
+  --violet:#9b59b6;
+  --red:#d94b3a;
+  --green:#2ecc71;
+}
+
+*{ box-sizing:border-box; }
+
+/* =========================================================
+   1) BODY / CENTRALIZAÇÃO (padrão das suas apostilas)
+   ========================================================= */
+body{
+  margin:0;
+  background:#e5e7eb;
+  font-family: Arial, Helvetica, sans-serif;
+  padding:10px;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+
+  overflow-x:auto;
+  overflow-y:auto;
+
+  /* FUNDO DA APOSTILA */
+  background-image:url("fundo-pronombres-futbol.png");
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+}
+
+/* =========================================================
+   2) WRAP (container das páginas)
+   - começa escondido até salvar registro
+   ========================================================= */
+.wrap{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+  padding-bottom:18px;
+}
+
+/* =========================================================
+   3) PÁGINA (LANDSCAPE — mantém seu padrão 297mm x 280mm)
+   ========================================================= */
+.page{
+  width:297mm;
+  height:280mm;
+  background: var(--paper);
+  background-image:url("fundo-pronombres-futbol.png");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-blend-mode:soft-light;
+
+  position:relative;
+  overflow:hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18);
+  display:block;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   4) ÁREA ÚTIL (margens internas)
+   ========================================================= */
+.content{
+  position:absolute;
+  left:18mm;
+  right:18mm;
+  top:16mm;
+  bottom:18mm;
+}
+
+/* =========================================================
+   5) FUNDO (opcional) — NÃO empurra layout
+   - Se quiser, coloque o arquivo "fundo-español.png" na pasta
+   ========================================================= */
+.content::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: url("fundo-español.png") center center no-repeat;
+  background-size: cover;
+  opacity: 0.10;
+  z-index:0;
+  pointer-events:none;
+}
+.content > *{ position:relative; z-index:1; }
+
+/* =========================================================
+   6) CABEÇALHO (padrão)
+   ========================================================= */
+.titleRow{
+  margin-top:6px;
+  display:grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items:center;
+  column-gap:10px;
+}
+.bncc{
+  font-weight:700;
+  font-size:10pt;
+  color:#000;
+  text-align:right;
+}
+.centerTitle{
+  color: var(--violet);
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:0.8px;
+  font-size:11pt;
+  text-align:center;
+}
+.bars{
+  margin-top:5px;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+}
+.bar{
+  height:7px;
+  background: var(--blue);
+  border-radius:2px;
+}
+
+/* =========================================================
+   7) COLUNAS / CARDS (padrão)
+   ========================================================= */
+.cols{
+  margin-top:8px;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:10px;
+}
+
+.card{
+  background:#fff;
+  border:2px dotted var(--violet);
+  border-radius:12px;
+  padding:10px;
+}
+
+.cardTitle{
+  font-weight:900;
+  text-align:center;
+  font-size:10.5pt;
+  margin-bottom:8px;
+  color:#4a148c;
+  letter-spacing:.2px;
+}
+
+.hint{
+  font-size:9.2pt;
+  line-height:1.25;
+  color:#111;
+  text-align:center;
+}
+
+/* =========================================================
+   8) BOTÕES/CONTROLES (padrão)
+   ========================================================= */
+.controls{
+  margin-top:8px;
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.ctrlBtn{
+  border:2px solid rgba(0,0,0,.55);
+  background:#fff;
+  border-radius:999px;
+  padding:6px 10px;
+  font-weight:900;
+  font-size:9pt;
+  cursor:pointer;
+}
+
+/* =========================================================
+   9) ÁREA DE TEXTO
+   ========================================================= */
+.actText{
+  font-size:9.2pt;
+  line-height:1.25;
+  text-align:justify;
+  margin:0;
+}
+
+/* =========================================================
+   10) INPUTS / VALIDAÇÃO (padrão)
+   ========================================================= */
+.answers{
+  margin-top:8px;
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:8px;
+}
+.tag{
+  background: rgba(58,160,230,.12);
+  border:2px solid rgba(0,0,0,.25);
+  border-radius:999px;
+  padding:3px 10px;
+  font-size:9pt;
+  font-weight:900;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.ansRow{
+  display:grid;
+  grid-template-columns: auto 1fr auto;
+  gap:8px;
+  align-items:center;
+}
+.answerInput{
+  height:30px;
+  padding:0 10px;
+  border:2px solid rgba(0,0,0,.35);
+  border-radius:10px;
+  font-weight:900;
+  text-transform: uppercase;
+  outline:none;
+  width:100%;
+}
+.answerBtn{
+  height:30px;
+  padding:0 14px;
+  border:2px solid rgba(0,0,0,.45);
+  border-radius:999px;
+  font-weight:900;
+  cursor:pointer;
+  background:#fff;
+}
+.answerMsg{
+  margin-top:3px;
+  font-size:9pt;
+  font-weight:900;
+  text-align:left;
+  padding-left:2px;
+}
+.is-wrong .answerInput{ border-color:var(--red); color:var(--red); }
+.is-right .answerInput{ border-color:var(--blue); color:var(--blue); background: rgba(58,160,230,.08); }
+.is-right .answerBtn{ opacity:.55; pointer-events:none; }
+.is-right .tag{ border-color:var(--blue); }
+
+/* =========================================================
+   11) BLOCO LÚDICO: CARTAS DE PRONOMES (AEE)
+   ========================================================= */
+.pronGrid{
+  margin-top:10px;
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:8px;
+}
+.pronCard{
+  border:2px solid rgba(0,0,0,.22);
+  border-radius:14px;
+  background: linear-gradient(#ffffff, rgba(255,255,255,.75));
+  box-shadow: 0 4px 0 rgba(0,0,0,.22);
+  cursor:pointer;
+  user-select:none;
+  padding:10px 10px;
+  min-height: 42px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-weight:900;
+  font-size:12pt;
+}
+.pronCard:active{
+  transform: translateY(4px);
+  box-shadow: 0 0 0 rgba(0,0,0,.22);
+}
+.c0{ background: linear-gradient(#fff6bf, #ffe08a); }
+.c1{ background: linear-gradient(#d9fbff, #b9f6ff); }
+.c2{ background: linear-gradient(#ffe3f0, #ffd1e6); }
+.c3{ background: linear-gradient(#ddffe2, #c6ffcf); }
+.c4{ background: linear-gradient(#f0e2ff, #e7d3ff); }
+.c5{ background: linear-gradient(#fff8d8, #fff3b0); }
+
+/* =========================================================
+   12) JOGO: ESCOLHA RÁPIDA (botões grandes)
+   ========================================================= */
+.choiceGrid{
+  margin-top:8px;
+  display:grid;
+  gap:8px;
+}
+.choiceQ{
+  border:2px dashed rgba(0,0,0,.20);
+  border-radius:14px;
+  padding:10px;
+  background: rgba(58,160,230,.06);
+}
+.choiceTop{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.choiceIcon{
+  font-size:24pt;
+  line-height:1;
+}
+.choicePrompt{
+  font-weight:900;
+  font-size:11pt;
+  color:#111;
+}
+.choiceBtns{
+  margin-top:8px;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.choiceBtn{
+  height:34px;
+  padding:0 14px;
+  border-radius:999px;
+  border:2px solid rgba(0,0,0,.35);
+  background:#fff;
+  font-weight:900;
+  cursor:pointer;
+}
+.choiceBtn.good{ border-color: rgba(46,204,113,.8); }
+.choiceBtn.bad{ border-color: rgba(217,75,58,.75); }
+.choiceMsg{
+  margin-top:6px;
+  font-weight:900;
+  font-size:9.5pt;
+}
+
+/* =========================================================
+   13) BANCO DE PALAVRAS + LACUNAS (AEE)
+   ========================================================= */
+.wordBank{
+  margin-top:8px;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.wbItem{
+  border:2px solid rgba(0,0,0,.35);
+  border-radius:999px;
+  padding:6px 12px;
+  background:#fff;
+  font-weight:900;
+  cursor:pointer;
+}
+.wbItem.active{
+  outline: 3px solid rgba(58,160,230,.45);
+}
+.fillLine{
+  margin-top:10px;
+  font-weight:900;
+  font-size:11pt;
+  line-height:1.35;
+  text-transform: uppercase;
+  text-align:center;
+}
+.blank{
+  display:inline-block;
+  min-width: 110px;
+  padding:6px 10px;
+  margin: 0 4px;
+  border-bottom: 4px solid rgba(0,0,0,.55);
+  border-radius: 8px;
+  background: rgba(155,89,182,.10);
+  cursor:pointer;
+}
+.blank.filled{
+  background: rgba(58,160,230,.14);
+  border-bottom-color: rgba(58,160,230,.95);
+}
+.bankBtnRow{
+  margin-top:10px;
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.bigBtn{
+  height:36px;
+  padding:0 16px;
+  border-radius:999px;
+  border:2px solid rgba(0,0,0,.45);
+  background:#fff;
+  font-weight:900;
+  cursor:pointer;
+}
+.bigBtnPrimary{
+  background: var(--blue);
+  color:#fff;
+  border-color: transparent;
+}
+
+/* =========================================================
+   14) OVERLAY CENTRAL (explicação do pronome)
+   ========================================================= */
+#explainOverlay{
+  position:fixed;
+  inset:0;
+  background: rgba(0,0,0,.58);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index: 9998;
+  padding:18px;
+}
+#explainCard{
+  width: min(1100px, 96vw); /* “pega as 2 colunas” */
+  background: var(--paper);
+  border: 6px solid var(--violet);
+  border-radius: 18px;
+  box-shadow: 0 18px 55px rgba(0,0,0,.38);
+  padding: 14px;
+}
+#explainInner{
+  background:#fff;
+  border: 3px dotted var(--blue);
+  border-radius: 14px;
+  padding: 16px;
+  text-align:center;
+}
+#explainTitle{
+  font-weight:900;
+  font-size: 14pt;
+  color: var(--violet);
+  text-transform: uppercase;
+  letter-spacing:.6px;
+  margin: 0 0 10px 0;
+}
+#explainES{
+  font-weight:900;
+  font-size: 24pt;
+  color:#111;
+  margin: 0 0 6px 0;
+}
+#explainPT{
+  font-weight:900;
+  font-size: 12pt;
+  color:#111;
+  margin: 0 0 10px 0;
+  opacity:.9;
+}
+#explainExample{
+  font-weight:900;
+  font-size: 12pt;
+  color:#111;
+  margin: 0;
+}
+#explainBtns{
+  margin-top: 14px;
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.overlayBtn{
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 2px solid rgba(0,0,0,.45);
+  background:#fff;
+  font-weight: 900;
+  cursor:pointer;
+}
+.overlayBtnPrimary{
+  background: var(--blue);
+  color:#fff;
+  border-color: transparent;
+}
+
+/* =========================================================
+   15) REGISTRO DO ALUNO + CERTIFICADO (padrão)
+   ========================================================= */
+#studentRegister{
+  width: min(520px, calc(100vw - 24px));
+  margin: 14px auto 10px auto;
+  background:#fff;
+  border:3px solid var(--blue);
+  border-radius:14px;
+  padding:14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18);
+}
+#studentRegister .regTitle{
+  font-weight:900;
+  text-align:center;
+  color: var(--violet);
+  letter-spacing:.4px;
+  margin-bottom:10px;
+}
+#studentRegister .regRow{
+  display:grid;
+  grid-template-columns: 92px 1fr;
+  gap:8px;
+  align-items:center;
+  margin-bottom:8px;
+}
+#studentRegister .regLabel{
+  font-weight:900;
+  font-size:9.5pt;
+  color:#111;
+  text-align:right;
+}
+#studentRegister .regInput{
+  height:34px;
+  padding:0 10px;
+  border:2px solid rgba(0,0,0,.35);
+  border-radius:10px;
+  font-weight:900;
+  outline:none;
+}
+#studentRegister .regBtn{
+  width:100%;
+  height:38px;
+  border:none;
+  border-radius:12px;
+  font-weight:900;
+  cursor:pointer;
+  background: var(--blue);
+  color:#fff;
+  letter-spacing:.4px;
+}
+#studentRegister .regHint{
+  margin-top:8px;
+  font-size:9pt;
+  text-align:center;
+  color:#111;
+}
+
+/* certificado */
+#certOverlay{
+  position:fixed;
+  inset:0;
+  background: rgba(0,0,0,.55);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index: 9999;
+  padding: 18px;
+}
+#certCard{
+  width: min(820px, 100%);
+  background: var(--paper);
+  border: 6px solid var(--blue);
+  border-radius: 18px;
+  box-shadow: 0 18px 55px rgba(0,0,0,.35);
+  padding: 18px;
+}
+#certInner{
+  background:#fff;
+  border: 3px dotted var(--violet);
+  border-radius: 14px;
+  padding: 18px 18px 14px 18px;
+  text-align:center;
+}
+#certTitle{
+  font-weight:900;
+  color: var(--violet);
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  font-size: 16pt;
+  margin: 2px 0 8px 0;
+}
+#certSub{
+  font-weight:900;
+  color:#111;
+  margin: 0 0 10px 0;
+}
+#certName{
+  font-weight:900;
+  font-size: 16pt;
+  color:#111;
+  margin: 4px 0 10px 0;
+}
+#certMeta{
+  font-size: 11pt;
+  color:#111;
+  line-height:1.35;
+}
+#certBtns{
+  margin-top: 14px;
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.certBtn{
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 2px solid rgba(0,0,0,.45);
+  background:#fff;
+  font-weight:900;
+  cursor:pointer;
+}
+.certBtnPrimary{
+  background: var(--blue);
+  color:#fff;
+  border-color: transparent;
+}
+
+/* =========================================================
+   16) IMPRESSÃO: só o certificado (padrão)
+   ========================================================= */
+@media print{
+  *{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body *{ visibility: hidden !important; }
+
+  #certOverlay, #certOverlay *{ visibility: visible !important; }
+
+  #certOverlay{
+    position:absolute !important;
+    inset:0 !important;
+    background:#fff !important;
+    display:block !important;
+    padding:0 !important;
+  }
+  #certCard{
+    box-shadow:none !important;
+    border:0 !important;
+    margin:0 auto !important;
+  }
+
+  @page{ size:A4 landscape; margin:0; }
+}
+
+/* =========================================================
+   X) IMAGEM (COLUNA ESQUERDA) + HOTSPOTS CLICÁVEIS
+   - Ajuste fino: mexa nos valores left/top/width/height inline
+     em cada <button class="hotspot"...>
+   ========================================================= */
+.imagePronWrap{
+  position:relative;
+  width:100%;
+  margin-top:8px;
+}
+.imagePronWrap img{
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:14px;
+  border:2px solid rgba(0,0,0,.18);
+}
+
+/* Botão invisível por cima das palavras da imagem */
+.hotspot{
+  position:absolute;
+  background:rgba(255,255,255,0);
+  border:2px dashed rgba(58,160,230,0); /* deixe 0 para invisível */
+  border-radius:10px;
+  cursor:pointer;
+}
+.hotspot:focus{
+  outline:3px solid var(--blue);
+  outline-offset:2px;
+}
+.hotspot:hover{
+  border-color: rgba(58,160,230,.35); /* hover leve */
+}
+/* =========================================================
+   ♿ MODO BAIXA VISÃO + ANTI-CORTE UNIVERSAL
+   Funciona em: iPhone, Android, Tablet, Desktop
+========================================================= */
+
+/* Nunca esconder overflow */
+html, body{
+  max-width:100%;
+  overflow-x:auto;
+  overflow-y:auto;
+}
+
+/* Imagens nunca estouram */
+img, video, iframe, canvas{
+  max-width:100%;
+  height:auto;
+}
+
+/* ---------- RESPONSIVO AUTOMÁTICO (CELULAR) ---------- */
+@media (max-width: 1024px){
+
+  body{
+    padding:10px;
+  }
+
+  .page{
+    width:min(297mm, 98vw);
+    max-width:98vw;
+    height:auto;            /* nunca corta embaixo */
+    min-height:unset;
+    overflow:visible;       /* nunca corta lateral */
+  }
+
+  .content{
+    position:relative !important;
+    left:auto !important;
+    right:auto !important;
+    top:auto !important;
+    bottom:auto !important;
+    padding:14px;
+  }
+
+  /* Se tiver grid 2 colunas */
+  .cols{
+    grid-template-columns:1fr !important;
+  }
+}
+
+/* ---------- BAIXA VISÃO ---------- */
+body.lowVision{
+  font-size:140%;
+  overflow-x:auto;
+  overflow-y:auto;
+}
+
+body.lowVision .page{
+  width:min(297mm, 98vw);
+  max-width:98vw;
+  height:auto;
+  overflow:visible;
+}
+
+body.lowVision .content{
+  position:relative !important;
+  left:auto !important;
+  right:auto !important;
+  top:auto !important;
+  bottom:auto !important;
+  padding:16px;
+}
+
+body.lowVision .cols{
+  grid-template-columns:1fr !important;
+}
+
+/* Botões maiores */
+body.lowVision button{
+  font-size:1.1em;
+  padding:12px 16px;
+}
+
+/* Inputs maiores */
+body.lowVision input,
+body.lowVision textarea{
+  font-size:1.1em;
+  padding:10px;
+}
+</style>
+</head>
+
+<body>
+<div style="
+  position:fixed;
+  bottom:15px;
+  right:15px;
+  z-index:999999;
+">
+  <button onclick="toggleLowVision()"
+    style="
+      padding:12px 16px;
+      border-radius:14px;
+      border:none;
+      font-weight:bold;
+      background:#111;
+      color:white;
+      cursor:pointer;">
+    👁️ Baixa Visão
+  </button>
+</div>
+<!-- =====================================================
+     ✅ 0) REGISTRO DO ALUNO (ANTES DE TUDO)
+     ===================================================== -->
+<div id="studentRegister" aria-label="Registro do aluno">
+  <div class="regTitle">REGISTRO DO ALUNO</div>
+
+  <div class="regRow">
+    <div class="regLabel">NOME:</div>
+    <input id="studentName" class="regInput" autocomplete="off" placeholder="Digite o nome do aluno">
+  </div>
+
+  <div class="regRow">
+    <div class="regLabel">TURMA:</div>
+    <input id="studentClass" class="regInput" autocomplete="off" placeholder="Ex.: 6º A / AEE">
+  </div>
+
+  <div class="regRow">
+    <div class="regLabel">ESCOLA:</div>
+    <input id="studentSchool" class="regInput" autocomplete="off" placeholder="Nome da escola">
+  </div>
+
+  <button class="regBtn" type="button" onclick="saveStudent()">INICIAR ATIVIDADES</button>
+  <div class="regHint">Preencha os dados e clique em <b>INICIAR</b>.</div>
+</div>
+
+<!-- =====================================================
+     ✅ CERTIFICADO (aparece automaticamente ao concluir tudo)
+     ===================================================== -->
+<div id="certOverlay" aria-label="Certificado de conclusão">
+  <div id="certCard">
+    <div id="certInner">
+      <div id="certTitle">Certificado de Conclusão</div>
+      <div id="certSub">Espanhol — Aula 5 (AEE): Pronombres Personales</div>
+
+      <div id="certName">Aluno(a): <span id="certStudent">—</span></div>
+
+      <div id="certMeta">
+        Turma: <b><span id="certClass">—</span></b> &nbsp;•&nbsp;
+        Escola: <b><span id="certSchool">—</span></b><br>
+        Concluiu todas as atividades interativas da Aula 5.
+      </div>
+
+      <div id="certBtns">
+        <button class="certBtn" onclick="closeCert()">FECHAR</button>
+        <button class="certBtn certBtnPrimary" onclick="window.print()">IMPRIMIR</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================
+     ✅ OVERLAY DE EXPLICAÇÃO DO PRONOME (central)
+     ===================================================== -->
+<div id="explainOverlay" aria-label="Explicação do pronome">
+  <div id="explainCard">
+    <div id="explainInner">
+      <div id="explainTitle">PRONOME PESSOAL</div>
+      <div id="explainES">—</div>
+      <div id="explainPT">—</div>
+      <div id="explainExample">Ex.: —</div>
+
+      <div id="explainBtns">
+        <button class="overlayBtn" onclick="speakES(currentExplainES)">OUVIR</button>
+        <button class="overlayBtn overlayBtnPrimary" onclick="closeExplain()">FECHAR</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================
+     ✅ WRAP — 3 PÁGINAS (só aparece após registro)
+     ===================================================== -->
+<div class="wrap" id="wrap">
+
+  <!-- =====================================================
+       ✅ PÁGINA 1 — “CONHECENDO OS PRONOMES” (lúdico)
+       ===================================================== -->
+  <section class="page" aria-label="Página 1">
+    <div class="content">
+
+      <!-- Cabeçalho -->
+      <div class="titleRow">
+        <div></div>
+        <div class="centerTitle">AULA 5 — PRONOMBRES PERSONALES (AEE)</div>
+        <div class="bncc">BNCC: (ajuste aqui)</div>
+      </div>
+      <div class="bars">
+        <div class="bar"></div>
+        <div style="width:10px;"></div>
+        <div class="bar"></div>
+      </div>
+
+      <div class="cols">
+
+        <!-- Coluna esquerda -->
+        <div class="card">
+
+          <div class="cardTitle">1) PRONOMBRES PERSONALES (CLIQUE NA IMAGEM)</div>
+          <div class="hint">
+            Clique em cada palavra (YO, TÚ, ÉL...). Vai abrir uma explicação simples + exemplo e áudio em espanhol.<br>
+            (AEE: visual + repetição + botão de voltar)
+          </div>
+
+          <!-- ======================================================
+               IMAGEM + ÁREAS CLICÁVEIS (HOTSPOTS)
+               - A imagem fica na coluna esquerda
+               - Cada hotspot chama openExplain(...) (overlay já existente no seu código)
+               ====================================================== -->
+          <div class="imagePronWrap" aria-label="Imagem de pronomes com áreas clicáveis">
+            <img src="fundoesquerdo.jpg" alt="Tabela ilustrada de pronomes pessoais em espanhol">
+
+            <!-- 1ª pessoa -->
+            <button class="hotspot" type="button"
+              style="left:34%; top:16%; width:10%; height:8%;"
+              onclick="openExplain('YO','EU','Yo soy João. (Eu sou João.)')"
+              aria-label="YO"></button>
+
+            <button class="hotspot" type="button"
+              style="left:49%; top:16%; width:20%; height:8%;"
+              onclick="openExplain('NOSOTROS','NÓS (masculino / misto)','Nosotros somos amigos. (Nós somos amigos.)')"
+              aria-label="NOSOTROS"></button>
+
+            <button class="hotspot" type="button"
+              style="left:72%; top:16%; width:22%; height:8%;"
+              onclick="openExplain('NOSOTRAS','NÓS (feminino)','Nosotras somos amigas. (Nós somos amigas.)')"
+              aria-label="NOSOTRAS"></button>
+
+            <!-- 2ª pessoa -->
+            <button class="hotspot" type="button"
+              style="left:35%; top:41%; width:10%; height:8%;"
+              onclick="openExplain('TÚ','TU / VOCÊ','Tú eres mi amigo. (Você é meu amigo.)')"
+              aria-label="TÚ"></button>
+
+            <button class="hotspot" type="button"
+              style="left:50%; top:41%; width:22%; height:8%;"
+              onclick="openExplain('VOSOTROS','VOCÊS (Espanha, masculino / misto)','Vosotros sois la clase. (Vocês são a turma.)')"
+              aria-label="VOSOTROS"></button>
+
+            <button class="hotspot" type="button"
+              style="left:74%; top:41%; width:22%; height:8%;"
+              onclick="openExplain('VOSOTRAS','VOCÊS (Espanha, feminino)','Vosotras sois alumnas. (Vocês são alunas.)')"
+              aria-label="VOSOTRAS"></button>
+
+            <!-- 3ª pessoa (singular) -->
+            <button class="hotspot" type="button"
+              style="left:34%; top:66%; width:10%; height:8%;"
+              onclick="openExplain('ÉL','ELE','Él es estudiante. (Ele é estudante.)')"
+              aria-label="ÉL"></button>
+
+            <button class="hotspot" type="button"
+              style="left:49%; top:66%; width:12%; height:8%;"
+              onclick="openExplain('ELLA','ELA','Ella es profesora. (Ela é professora.)')"
+              aria-label="ELLA"></button>
+
+            <button class="hotspot" type="button"
+              style="left:64%; top:66%; width:14%; height:8%;"
+              onclick="openExplain('USTED','O(A) SENHOR(A) / VOCÊ (formal)','Usted es el profesor. (O senhor é o professor.)')"
+              aria-label="USTED"></button>
+
+            <!-- 3ª pessoa (plural) -->
+            <button class="hotspot" type="button"
+              style="left:31%; top:86%; width:12%; height:8%;"
+              onclick="openExplain('ELLOS','ELES (masculino / misto)','Ellos son felices. (Eles são felizes.)')"
+              aria-label="ELLOS"></button>
+
+            <button class="hotspot" type="button"
+              style="left:48%; top:86%; width:12%; height:8%;"
+              onclick="openExplain('ELLAS','ELAS','Ellas son felices. (Elas são felizes.)')"
+              aria-label="ELLAS"></button>
+
+            <button class="hotspot" type="button"
+              style="left:67%; top:86%; width:22%; height:8%;"
+              onclick="openExplain('USTEDES','VOCÊS (formal / padrão na América Latina)','Ustedes son la clase. (Vocês são a turma.)')"
+              aria-label="USTEDES"></button>
+          </div>
+
+          <!-- ======================================================
+               CONTROLES (mantém sua lógica original)
+               ====================================================== -->
+          <div class="controls">
+            <button class="ctrlBtn" type="button"
+              onclick="speakES('Pronombres personales: Yo. Tú. Él. Ella. Usted. Nosotros. Nosotras. Vosotros. Vosotras. Ustedes. Ellos. Ellas.')">
+              OUVIR INSTRUÇÃO
+            </button>
+            <button class="ctrlBtn" type="button" onclick="markDone('P1A')">MARCAR COMO FEITO</button>
+          </div>
+          <div class="hint" style="margin-top:6px;">
+            ✅ Depois que o aluno clicar e ouvir alguns pronomes, você pode marcar como feito.
+          </div>
+        </div>
+
+        <!-- Coluna direita -->
+        <div class="card">
+          <div class="cardTitle">2) QUEM É? (ESCOLHA RÁPIDA)</div>
+          <div class="hint">
+            Olhe o desenho e escolha o pronome certo. <br>
+            (AEE: 3 opções por questão + feedback imediato)
+          </div>
+
+          <div class="choiceGrid" aria-label="Jogo de escolha rápida">
+            
+             <!-- Questão 5 -->
+            <div class="choiceQ" data-qid="q5" data-answer="NOSOTROS">
+              <div class="choiceTop">
+                <div class="choiceIcon">👨‍👩‍👧‍👦</div>
+                <div class="choicePrompt">“NÓS” (grupo com você + eu)</div>
+              </div>
+              <div class="choiceBtns">
+                
+                <button class="choiceBtn" type="button" onclick="pickChoice('q5','USTEDES')">USTEDES</button>
+<button class="choiceBtn" type="button" onclick="pickChoice('q5','NOSOTROS')">NOSOTROS</button>                
+<button class="choiceBtn" type="button" onclick="pickChoice('q5','YO')">YO</button>
+              </div>
+              <div class="choiceMsg" id="msg_q5"></div>
+            </div>             
+
+            
+
+            <!-- Questão 3 -->
+            <div class="choiceQ" data-qid="q3" data-answer="ÉL">
+              <div class="choiceTop">
+                <div class="choiceIcon">👨</div>
+                <div class="choicePrompt">“ELE” (um homem)</div>
+              </div>
+              <div class="choiceBtns">
+                
+                <button class="choiceBtn" type="button" onclick="pickChoice('q3','ELLA')">ELLA</button>
+                <button class="choiceBtn" type="button" onclick="pickChoice('q3','YO')">YO</button>
+<button class="choiceBtn" type="button" onclick="pickChoice('q3','ÉL')">ÉL</button>              
+</div>
+              <div class="choiceMsg" id="msg_q3"></div>
+            </div>
+            
+           <!-- Questão 1 -->
+            <div class="choiceQ" data-qid="q1" data-answer="YO">
+              <div class="choiceTop">
+                <div class="choiceIcon">🧍‍♂️</div>
+                <div class="choicePrompt">“EU” (quem fala?)</div>
+              </div>
+              <div class="choiceBtns">
+                
+                <button class="choiceBtn" type="button" onclick="pickChoice('q1','TÚ')">TÚ</button>
+                <button class="choiceBtn" type="button" onclick="pickChoice('q1','ELLA')">ELLA</button>
+<button class="choiceBtn" type="button" onclick="pickChoice('q1','YO')">YO</button>
+              </div>
+              <div class="choiceMsg" id="msg_q1"></div>
+            </div>
+            
+            <!-- Questão 4 -->
+            <div class="choiceQ" data-qid="q4" data-answer="ELLA">
+              <div class="choiceTop">
+                <div class="choiceIcon">👩</div>
+                <div class="choicePrompt">“ELA” (uma mulher)</div>
+              </div>
+              <div class="choiceBtns">
+                <button class="choiceBtn" type="button" onclick="pickChoice('q4','ELLA')">ELLA</button>
+                <button class="choiceBtn" type="button" onclick="pickChoice('q4','ÉL')">ÉL</button>
+                <button class="choiceBtn" type="button" onclick="pickChoice('q4','USTEDES')">USTEDES</button>
+              </div>
+              <div class="choiceMsg" id="msg_q4"></div>
+            </div>
+
+            
+
+            <!-- Questão 6 -->
+            <div class="choiceQ" data-qid="q6" data-answer="USTEDES">
+              <div class="choiceTop">
+                <div class="choiceIcon">👥</div>
+                <div class="choicePrompt">“VOCÊS” (muita gente)</div>
+              </div>
+              <div class="choiceBtns">
+                
+                <button class="choiceBtn" type="button" onclick="pickChoice('q6','NOSOTRAS')">NOSOTRAS</button>
+                <button class="choiceBtn" type="button" onclick="pickChoice('q6','TÚ')">TÚ</button>
+<button class="choiceBtn" type="button" onclick="pickChoice('q6','USTEDES')">USTEDES</button>              
+</div>
+              <div class="choiceMsg" id="msg_q6"></div>
+            </div>
+ 
+            <!-- Questão 2 -->
+            <div class="choiceQ" data-qid="q2" data-answer="TÚ">
+              <div class="choiceTop">
+                <div class="choiceIcon">👉</div>
+                <div class="choicePrompt">“VOCÊ” (para quem eu falo?)</div>
+              </div>
+              <div class="choiceBtns">
+                <button class="choiceBtn" type="button" onclick="pickChoice('q2','TÚ')">TÚ</button>
+                <button class="choiceBtn" type="button" onclick="pickChoice('q2','YO')">YO</button>
+                <button class="choiceBtn" type="button" onclick="pickChoice('q2','USTEDES')">USTEDES</button>
+              </div>
+              <div class="choiceMsg" id="msg_q2"></div>
+            </div>
+
+          </div>
+
+          <div class="controls">
+            <button class="ctrlBtn" type="button" onclick="speakES('Yo. Tú. Él. Ella. Nosotros. Ustedes.')">OUVIR DICAS</button>
+            <button class="ctrlBtn" type="button" onclick="checkChoicesAndFinishP1()">CONCLUIR PÁGINA 1</button>
+          </div>
+
+          <div class="hint" style="margin-top:6px;">
+            ✅ Para concluir a Página 1, o aluno precisa acertar todas as 6.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  
+<!-- =====================================================
+     ✅ PÁGINA 2 — (RESTAURADA) SOPA + ESPELHO DO VERBO SER
+     ✅ Agora SIM existe Página 2 com .content e .cols
+===================================================== -->
+<section class="page" aria-label="Página 2">
+  <div class="content">
+
+    <!-- Cabeçalho -->
+    <div class="titleRow">
+      <div></div>
+      <div class="centerTitle">AULA 5 — PRONOMBRES (AEE) • PÁGINA 2</div>
+      <div class="bncc">BNCC: (ajuste aqui)</div>
+    </div>
+    <div class="bars">
+      <div class="bar"></div>
+      <div style="width:10px;"></div>
+      <div class="bar"></div>
+    </div>
+
+    <div class="cols">
+
+     <!-- ======================================================
+     COLUNA ESQUERDA — SOPA DE LETRAS INTERATIVA (AEE)
+     ✅ O aluno digita no campo certo
+     ✅ Se acertar: mostra OK e circula a palavra na sopa
+     ✅ JS fica só aqui (não mexe no script global)
+====================================================== -->
+<div class="card">
+
+  <div class="cardTitle">3) SOPA DE LETRAS — PRONOMBRES EN CONTEXTO</div>
+
+  <div class="hint">
+    Busca la palabra en la sopa y escríbela en el espacio correcto.<br>
+    ✅ Si está correcto, aparece <b>OK</b> y la palabra queda marcada en la sopa.
+  </div>
+
+  <!-- Mini texto (contexto) -->
+  <p class="actText">
+            <b>Elsa:</b> Ay, ¡mi exmarido no me escucha!<br>
+            Le digo que tengo un regalo de cumpleaños para nuestra hija: <b>una cafetera</b>.<br>
+            Pues hoy me dice que <b>él</b> también tiene una cafetera para <b>ella</b>.<br>
+            ¿Ahora <b>yo</b> qué hago?<br>
+            ¿<b>Tú</b> sabes cómo podemos devolver una cafetera a la tienda?<br>
+            <b>Nosotros</b> no sabemos.
+          </p>
+
+          <p class="actText" style="margin-top:6px;">
+            <b>María:</b> ¡Sí, claro!
+          </p>
+
+          <p class="actText">
+            <b>Elsa:</b> Entonces podemos ir a la tienda <b>nosotras</b>, ¿te parece bien?
+          </p>
+
+  <!-- =========================
+       DICAS + CAMPOS (com gabarito)
+       - data-ans = resposta correta (sem acento)
+       - Ao acertar: trava e marca OK
+  ========================== -->
+  <div class="hint" style="margin-top:8px; text-align:left;">
+    <b>Dicas (escribe la palabra):</b><br><br>
+
+    1) <b>Yo</b> → (¿quién habla?)<br>
+    <div class="ansRow" id="ws_row_elsa" style="grid-template-columns:auto 1fr auto;">
+      <span class="tag">1</span>
+      <input class="answerInput wsIn" data-word="ELSA" data-ans="ELSA" placeholder="Escribe aquí">
+      <button class="answerBtn" type="button" onclick="wsCheck(this)">CHECAR</button>
+    </div>
+    <div class="answerMsg" id="ws_msg_ELSA"></div>
+
+    2) <b>Tú</b> → (¿con quién habla Elsa?)<br>
+    <div class="ansRow" id="ws_row_maria" style="grid-template-columns:auto 1fr auto;">
+      <span class="tag">2</span>
+      <input class="answerInput wsIn" data-word="MARIA" data-ans="MARIA" placeholder="Escribe aquí">
+      <button class="answerBtn" type="button" onclick="wsCheck(this)">CHECAR</button>
+    </div>
+    <div class="answerMsg" id="ws_msg_MARIA"></div>
+
+    3) <b>Él</b> también tiene una cafetera → (¿quién es “él”?)<br>
+    <div class="ansRow" id="ws_row_exmarido" style="grid-template-columns:auto 1fr auto;">
+      <span class="tag">3</span>
+      <input class="answerInput wsIn" data-word="EXMARIDO" data-ans="EXMARIDO" placeholder="Escribe aquí">
+      <button class="answerBtn" type="button" onclick="wsCheck(this)">CHECAR</button>
+    </div>
+    <div class="answerMsg" id="ws_msg_EXMARIDO"></div>
+
+    4) <b>Ella</b> cumple años (la niña) → (¿quién es “ella”?)<br>
+    <div class="ansRow" id="ws_row_hija" style="grid-template-columns:auto 1fr auto;">
+      <span class="tag">4</span>
+      <input class="answerInput wsIn" data-word="HIJA" data-ans="HIJA" placeholder="Escribe aquí">
+      <button class="answerBtn" type="button" onclick="wsCheck(this)">CHECAR</button>
+    </div>
+    <div class="answerMsg" id="ws_msg_HIJA"></div>
+
+    5) Vamos allí a devolver la cafetera → (¿adónde van?)<br>
+    <div class="ansRow" id="ws_row_tienda" style="grid-template-columns:auto 1fr auto;">
+      <span class="tag">5</span>
+      <input class="answerInput wsIn" data-word="TIENDA" data-ans="TIENDA" placeholder="Escribe aquí">
+      <button class="answerBtn" type="button" onclick="wsCheck(this)">CHECAR</button>
+    </div>
+    <div class="answerMsg" id="ws_msg_TIENDA"></div>
+
+    6) Gana de cumpleaños → (¿qué es?)<br>
+    <div class="ansRow" id="ws_row_regalo" style="grid-template-columns:auto 1fr auto;">
+      <span class="tag">6</span>
+      <input class="answerInput wsIn" data-word="REGALO" data-ans="REGALO" placeholder="Escribe aquí">
+      <button class="answerBtn" type="button" onclick="wsCheck(this)">CHECAR</button>
+    </div>
+    <div class="answerMsg" id="ws_msg_REGALO"></div>
+  </div>
+
+  <div class="hint" style="margin-top:10px;">
+    <b>Sopa de letras:</b> (las palabras se marcarán automáticamente al acertar)
+  </div>
+
+  <!-- =========================
+       SOPA (12 colunas x 5 linhas)
+       - Cada letra tem um ID (ws_rXcY)
+       - O JS marca as letras da palavra correta
+  ========================== -->
+  <style>
+    /* ======= ESTILOS SÓ DA SOPA (prefixo ws-) ======= */
+    .wsTable{ border-collapse:collapse; margin:0 auto; }
+    .wsTable td{ border:1px solid rgba(0,0,0,.22); padding:3px 6px; text-align:center; }
+    .wsCell{
+      display:inline-block;
+      min-width:18px;
+      font-weight:900;
+      font-size:12pt;
+      line-height:1.1;
+      text-transform:uppercase;
+      border-radius:8px;
+      padding:2px 3px;
+    }
+    /* “Circulado/Marcado” */
+    .wsHit{
+      border:3px solid var(--red);
+      border-radius:999px;
+      background: rgba(217,75,58,.12);
+    }
+    /* Mensagens */
+    .wsOK{ color:var(--green); font-weight:900; }
+    .wsNO{ color:var(--red); font-weight:900; }
+  </style>
+
+  <div style="display:flex; justify-content:center; margin-top:6px;">
+    <table class="wsTable" aria-label="Sopa de letras">
+      <!-- Linha 1: ELSA + TIENDA -->
+      <tr>
+        <td><span class="wsCell" id="ws_r1c1">E</span></td>
+        <td><span class="wsCell" id="ws_r1c2">L</span></td>
+        <td><span class="wsCell" id="ws_r1c3">S</span></td>
+        <td><span class="wsCell" id="ws_r1c4">A</span></td>
+        <td><span class="wsCell" id="ws_r1c5">T</span></td>
+        <td><span class="wsCell" id="ws_r1c6">I</span></td>
+        <td><span class="wsCell" id="ws_r1c7">E</span></td>
+        <td><span class="wsCell" id="ws_r1c8">N</span></td>
+        <td><span class="wsCell" id="ws_r1c9">D</span></td>
+        <td><span class="wsCell" id="ws_r1c10">A</span></td>
+        <td><span class="wsCell" id="ws_r1c11">Q</span></td>
+        <td><span class="wsCell" id="ws_r1c12">W</span></td>
+      </tr>
+
+      <!-- Linha 2: REGALO + MARIA -->
+      <tr>
+        <td><span class="wsCell" id="ws_r2c1">R</span></td>
+        <td><span class="wsCell" id="ws_r2c2">E</span></td>
+        <td><span class="wsCell" id="ws_r2c3">G</span></td>
+        <td><span class="wsCell" id="ws_r2c4">A</span></td>
+        <td><span class="wsCell" id="ws_r2c5">L</span></td>
+        <td><span class="wsCell" id="ws_r2c6">O</span></td>
+        <td><span class="wsCell" id="ws_r2c7">M</span></td>
+        <td><span class="wsCell" id="ws_r2c8">A</span></td>
+        <td><span class="wsCell" id="ws_r2c9">R</span></td>
+        <td><span class="wsCell" id="ws_r2c10">I</span></td>
+        <td><span class="wsCell" id="ws_r2c11">A</span></td>
+        <td><span class="wsCell" id="ws_r2c12">S</span></td>
+      </tr>
+
+      <!-- Linha 3: CAFETERA -->
+      <tr>
+        <td><span class="wsCell" id="ws_r3c1">C</span></td>
+        <td><span class="wsCell" id="ws_r3c2">A</span></td>
+        <td><span class="wsCell" id="ws_r3c3">F</span></td>
+        <td><span class="wsCell" id="ws_r3c4">E</span></td>
+        <td><span class="wsCell" id="ws_r3c5">T</span></td>
+        <td><span class="wsCell" id="ws_r3c6">E</span></td>
+        <td><span class="wsCell" id="ws_r3c7">R</span></td>
+        <td><span class="wsCell" id="ws_r3c8">A</span></td>
+        <td><span class="wsCell" id="ws_r3c9">Z</span></td>
+        <td><span class="wsCell" id="ws_r3c10">X</span></td>
+        <td><span class="wsCell" id="ws_r3c11">C</span></td>
+        <td><span class="wsCell" id="ws_r3c12">V</span></td>
+      </tr>
+
+      <!-- Linha 4: EXMARIDO + HIJA -->
+      <tr>
+        <td><span class="wsCell" id="ws_r4c1">E</span></td>
+        <td><span class="wsCell" id="ws_r4c2">X</span></td>
+        <td><span class="wsCell" id="ws_r4c3">M</span></td>
+        <td><span class="wsCell" id="ws_r4c4">A</span></td>
+        <td><span class="wsCell" id="ws_r4c5">R</span></td>
+        <td><span class="wsCell" id="ws_r4c6">I</span></td>
+        <td><span class="wsCell" id="ws_r4c7">D</span></td>
+        <td><span class="wsCell" id="ws_r4c8">O</span></td>
+        <td><span class="wsCell" id="ws_r4c9">H</span></td>
+        <td><span class="wsCell" id="ws_r4c10">I</span></td>
+        <td><span class="wsCell" id="ws_r4c11">J</span></td>
+        <td><span class="wsCell" id="ws_r4c12">A</span></td>
+      </tr>
+
+      <!-- Linha 5: AMIGOS -->
+      <tr>
+        <td><span class="wsCell" id="ws_r5c1">A</span></td>
+        <td><span class="wsCell" id="ws_r5c2">M</span></td>
+        <td><span class="wsCell" id="ws_r5c3">I</span></td>
+        <td><span class="wsCell" id="ws_r5c4">G</span></td>
+        <td><span class="wsCell" id="ws_r5c5">O</span></td>
+        <td><span class="wsCell" id="ws_r5c6">S</span></td>
+        <td><span class="wsCell" id="ws_r5c7">B</span></td>
+        <td><span class="wsCell" id="ws_r5c8">N</span></td>
+        <td><span class="wsCell" id="ws_r5c9">M</span></td>
+        <td><span class="wsCell" id="ws_r5c10">A</span></td>
+        <td><span class="wsCell" id="ws_r5c11">S</span></td>
+        <td><span class="wsCell" id="ws_r5c12">D</span></td>
+      </tr>
+    </table>
+  </div>
+
+  
+
+  <!-- =========================
+       JS SÓ DA SOPA
+       - wsCheck(btn): valida o input correto
+       - se OK: marca letras e trava campo
+       - Enter também checa
+  ========================== -->
+  <script>
+    /* =========================================================
+       SOPA — MAPEAMENTO DE POSIÇÕES (linha/coluna)
+       - Cada palavra vira uma lista de IDs de células para marcar
+       ========================================================= */
+    const WS_MAP = {
+      ELSA:     ["ws_r1c1","ws_r1c2","ws_r1c3","ws_r1c4"],
+      TIENDA:   ["ws_r1c5","ws_r1c6","ws_r1c7","ws_r1c8","ws_r1c9","ws_r1c10"],
+      REGALO:   ["ws_r2c1","ws_r2c2","ws_r2c3","ws_r2c4","ws_r2c5","ws_r2c6"],
+      MARIA:    ["ws_r2c7","ws_r2c8","ws_r2c9","ws_r2c10","ws_r2c11"],
+      EXMARIDO: ["ws_r4c1","ws_r4c2","ws_r4c3","ws_r4c4","ws_r4c5","ws_r4c6","ws_r4c7","ws_r4c8"],
+      HIJA:     ["ws_r4c9","ws_r4c10","ws_r4c11","ws_r4c12"],
+      CAFETERA: ["ws_r3c1","ws_r3c2","ws_r3c3","ws_r3c4","ws_r3c5","ws_r3c6","ws_r3c7","ws_r3c8"],
+      AMIGOS:   ["ws_r5c1","ws_r5c2","ws_r5c3","ws_r5c4","ws_r5c5","ws_r5c6"]
+    };
+
+    /* =========================================================
+       Normaliza: tira espaços, põe maiúsculo
+       (Aqui as respostas estão sem acento por padrão da sopa)
+       ========================================================= */
+    function wsNorm(v){
+      return (v || "").toString().trim().toUpperCase();
+    }
+
+    /* =========================================================
+       Marca (circula) as letras de uma palavra na sopa
+       ========================================================= */
+    function wsMark(word){
+      const ids = WS_MAP[word] || [];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if(el) el.classList.add("wsHit");
+      });
+    }
+
+    /* =========================================================
+       Checa 1 linha: se certo -> OK + marca + trava
+       btn é o botão "CHECAR" clicado
+       ========================================================= */
+    function wsCheck(btn){
+      const row = btn.closest(".ansRow");
+      const input = row.querySelector(".wsIn");
+      const expected = wsNorm(input.dataset.ans);
+      const wordKey  = wsNorm(input.dataset.word);
+      const msgEl = document.getElementById("ws_msg_" + wordKey);
+
+      const got = wsNorm(input.value);
+
+      // limpa estado visual reaproveitando suas classes existentes
+      row.classList.remove("is-wrong","is-right");
+
+      if(got === expected){
+        row.classList.add("is-right");
+        input.value = expected;        // padroniza
+        input.disabled = true;         // trava
+        btn.disabled = true;           // trava
+        if(msgEl){
+          msgEl.textContent = "OK ✅";
+          msgEl.className = "answerMsg wsOK";
+        }
+        wsMark(wordKey);              // marca na sopa
+      }else{
+        row.classList.add("is-wrong");
+        if(msgEl){
+          msgEl.textContent = "Intenta otra vez ❌";
+          msgEl.className = "answerMsg wsNO";
+        }
+      }
+    }
+
+    /* =========================================================
+       Enter no campo = checar
+       (AEE: mais fácil do que mover o mouse)
+       ========================================================= */
+    (function(){
+      const inputs = document.querySelectorAll(".wsIn");
+      inputs.forEach(inp => {
+        inp.addEventListener("keydown", (e) => {
+          if(e.key === "Enter"){
+            e.preventDefault();
+            const row = inp.closest(".ansRow");
+            const btn = row.querySelector(".answerBtn");
+            wsCheck(btn);
+          }
+        });
+      });
+    })();
+  </script>
+
+</div>
+
+
+    
+
+      <!-- ======================================================
+           COLUNA DIREITA — ESPELHO DO VERBO SER (O SEU BLOCO)
+           ✅ Colei aqui DO JEITO CERTO, dentro da Página 2
+      ====================================================== -->
+      <div class="card">
+        <div class="cardTitle">4) “ESPELHO DO VERBO SER” (MUY FÁCIL)</div>
+        <div class="hint">
+          Escolha o pronome certo para cada forma do verbo <b>SER</b> em espanhol.<br>
+          (AEE: repetição + associação)
+        </div>
+
+        <div class="choiceGrid" aria-label="Espelho do verbo ser">
+
+          
+
+          <div class="choiceQ" data-qid="s2" data-answer="TÚ">
+            <div class="choiceTop">
+              <img 
+      src="cristiano_tu.png" 
+      alt="Cristiano"
+      style="max-width:10%; max-height:10%; object-fit:contain;"
+    />
+              <div class="choicePrompt"><b>ERES</b> (és) → quem usa?</div>
+            </div>
+            <div class="choiceBtns">
+              
+              <button class="choiceBtn" type="button" onclick="pickChoice('s2','YO')">YO</button>
+<button class="choiceBtn" type="button" onclick="pickChoice('s2','TÚ')">TÚ</button>
+              <button class="choiceBtn" type="button" onclick="pickChoice('s2','NOSOTROS')">NOSOTROS</button>
+            </div>
+            <div class="choiceMsg" id="msg_s2"></div>
+          </div>
+
+                    <div class="choiceQ" data-qid="s5" data-answer="USTEDES">
+            <div class="choiceTop">
+              <img 
+      src="cristiano_tu.png" 
+      alt="Cristiano"
+      style="max-width:10%; max-height:10%; object-fit:contain;"
+    />
+              <div class="choicePrompt"><b>SON</b> (são) → vocês/eles/elas</div>
+            </div>
+            <div class="choiceBtns">
+              
+              <button class="choiceBtn" type="button" onclick="pickChoice('s5','TÚ')">TÚ</button>
+              <button class="choiceBtn" type="button" onclick="pickChoice('s5','YO')">YO</button>
+<button class="choiceBtn" type="button" onclick="pickChoice('s5','USTEDES')">USTEDES</button>
+            </div>
+            <div class="choiceMsg" id="msg_s5"></div>
+          </div>
+
+          <div class="choiceQ" data-qid="s3" data-answer="ÉL">
+            <div class="choiceTop">
+              <img 
+      src="cristiano_ele.png" 
+      alt="Cristiano"
+      style="max-width:10%; max-height:10%; object-fit:contain;"
+    />
+              <div class="choicePrompt"><b>ES</b> (é) → ele/ela</div>
+            </div>
+            <div class="choiceBtns">
+              
+              <button class="choiceBtn" type="button" onclick="pickChoice('s3','ELLA')">ELLA</button>
+              <button class="choiceBtn" type="button" onclick="pickChoice('s3','USTEDES')">USTEDES</button>
+<button class="choiceBtn" type="button" onclick="pickChoice('s3','ÉL')">ÉL</button>            
+</div>
+            <div class="choiceMsg" id="msg_s3"></div>
+          </div>
+
+          <div class="choiceQ" data-qid="s1" data-answer="YO">
+  <div class="choiceTop">
+    <img 
+      src="cristiano_eu.png" 
+      alt="Cristiano"
+      style="max-width:10%; max-height:10%; object-fit:contain;"
+    />
+    <div class="choicePrompt"><b>SOY</b> (sou) → quem usa?</div>
+  </div>
+  <div class="choiceBtns">
+    <button class="choiceBtn" type="button" onclick="pickChoice('s1','YO')">YO</button>
+    <button class="choiceBtn" type="button" onclick="pickChoice('s1','TÚ')">TÚ</button>
+    <button class="choiceBtn" type="button" onclick="pickChoice('s1','USTEDES')">USTEDES</button>
+  </div>
+  <div class="choiceMsg" id="msg_s1"></div>
+</div>
+
+          
+
+
+
+          <div class="choiceQ" data-qid="s4" data-answer="NOSOTROS">
+            <div class="choiceTop">
+              <img 
+      src="cristiano_messi_nos.png" 
+      alt="Cristiano"
+      style="max-width:10%; max-height:10%; object-fit:contain;"
+    />
+              <div class="choicePrompt"><b>SOMOS</b> (somos) → nós</div>
+            </div>
+            <div class="choiceBtns">
+              
+              <button class="choiceBtn" type="button" onclick="pickChoice('s4','YO')">YO</button>
+<button class="choiceBtn" type="button" onclick="pickChoice('s4','NOSOTROS')">NOSOTROS</button>              
+<button class="choiceBtn" type="button" onclick="pickChoice('s4','USTEDES')">USTEDES</button>
+            </div>
+            <div class="choiceMsg" id="msg_s4"></div>
+          </div>
+
+        </div>
+
+        <div class="controls">
+          <button class="ctrlBtn" type="button" onclick="speakES('Soy. Eres. Es. Somos. Son.')">OUVIR FORMAS</button>
+          <button class="ctrlBtn" type="button" onclick="checkChoicesAndFinishP2()">CONCLUIR PÁGINA 2</button>
+        </div>
+
+        <div class="hint" style="margin-top:6px;">
+          ✅ Para concluir a Página 2, precisa: <b>Banco certo</b> + <b>Espelho certo</b>.
+        </div>
+      </div>
+
+    </div><!-- /cols -->
+  </div><!-- /content -->
+</section>
+
+
+  <!-- =====================================================
+       ✅ PÁGINA 3 — MINI-HISTÓRIA + QUIZ FINAL (AEE)
+       ===================================================== -->
+  <section class="page" aria-label="Página 3">
+    <div class="content">
+
+      <!-- Cabeçalho -->
+      <div class="titleRow">
+        <div></div>
+        <div class="centerTitle">AULA 5 — PRONOMBRES (AEE) • PÁGINA 3</div>
+        <div class="bncc">BNCC: (ajuste aqui)</div>
+      </div>
+      <div class="bars">
+        <div class="bar"></div>
+        <div style="width:10px;"></div>
+        <div class="bar"></div>
+      </div>
+
+      <div class="cols">
+
+                <!-- Coluna esquerda -->
+        <div class="card">
+
+          <!-- Título do card -->
+          <div class="cardTitle">5) ELSA Y MARÍA — ¿QUÉ PRONOMBRE USAN?</div>
+
+          <!-- Orientação curta para o aluno (AEE-friendly) -->
+          <div class="hint">
+            Leia a conversa com atenção.<br>
+            Observe: <b>quem fala</b> e <b>de quem elas falam</b>.
+          </div>
+
+          <!-- ======================================================
+               ESPAÇO RESERVADO PARA IMAGEM
+               👉 Troque o src depois (ex.: elsa-maria.png)
+               Dica: deixe a imagem em PNG com fundo transparente se quiser.
+          ====================================================== -->
+          <div class="imagePronWrap" aria-label="Elsa conversando com María">
+            <img src="imagem-elsa-maria.png"
+                 alt="Ilustração de Elsa conversando com María"
+                 style="opacity:.35;">
+          </div>
+
+          <!-- ======================================================
+               TEXTO DA CONVERSA (formatado para AEE)
+          ====================================================== -->
+          <p class="actText">
+            <b>Elsa:</b> Ay, ¡mi exmarido no me escucha!<br>
+            Le digo que tengo un regalo de cumpleaños para nuestra hija: <b>una cafetera</b>.<br>
+            Pues hoy me dice que <b>él</b> también tiene una cafetera para <b>ella</b>.<br>
+            ¿Ahora <b>yo</b> qué hago?<br>
+            ¿<b>Tú</b> sabes cómo podemos devolver una cafetera a la tienda?<br>
+            <b>Nosotros</b> no sabemos.
+          </p>
+
+          <p class="actText" style="margin-top:6px;">
+            <b>María:</b> ¡Sí, claro!
+          </p>
+
+          <p class="actText">
+            <b>Elsa:</b> Entonces podemos ir a la tienda <b>nosotras</b>, ¿te parece bien?
+          </p>
+
+          <p class="actText">
+            <b>María:</b> Vale. Mañana voy al centro comercial con <b>mis hermanas</b>.
+          </p>
+
+          <p class="actText">
+            <b>Elsa:</b> Ah, pues la tienda está ahí.<br>
+            ¿Puedo ir con <b>vosotras</b>?<br>
+            ¿A <b>ellas</b> les parece bien?
+          </p>
+
+          <p class="actText" style="margin-top:6px;">
+            <b>María:</b> ¡Claro! Después voy a jugar al mus con <b>mi novio</b> y <b>mis amigos</b>.
+          </p>
+
+          <p class="actText">
+            <b>Elsa:</b> Ah.<br>
+            ¿Puedo ir con <b>vosotros</b>?<br>
+            ¿A <b>ellos</b> les parece bien?
+          </p>
+
+          <p class="actText">
+            <b>María:</b> Sí, ¡claro!
+          </p>
+
+          <!-- Pergunta-chave (prepara o aluno para o quiz da direita) -->
+          <div class="hint" style="margin-top:8px;">
+            👉 Observa:<br>
+            <b>YO</b>, <b>TÚ</b>, <b>ÉL</b>, <b>ELLA</b>, <b>NOSOTRAS</b>, <b>VOSOTROS</b>, <b>ELLOS</b><br>
+            ¿Qué pronombre usa Elsa en cada situación?
+          </div>
+
+          <!-- CONTROLES (mantém sua lógica original) -->
+          <div class="controls" style="margin-top:8px;">
+            <button class="ctrlBtn" type="button"
+              onclick="speakES('Elsa y María. Pronombres: yo, tú, él, ella, nosotras, vosotras, vosotros, ellos.')">
+              OUVIR TREINO
+            </button>
+            <button class="ctrlBtn" type="button" onclick="markDone('P3A')">MARCAR COMO FEITO</button>
+          </div>
+
+          <div class="hint" style="margin-top:6px;">
+            ✅ Depois de ler e ouvir, marque como feito.
+          </div>
+
+        </div>
+
+<!-- ======================================================
+     PÁGINA 3 — COLUNA DIREITA
+     ATIVIDADE: “ESCOGE EL PRONOMBRE” (10 itens)
+     ✅ Ajuste: adiciona VOSOTROS/VOSOTRAS no banco
+     ✅ Ajuste: gabarito 3 e 4 para VOSOTRAS/VOSOTROS (padrão Espanha)
+====================================================== -->
+<div class="card">
+
+  <!-- Título -->
+  <div class="cardTitle">6) ESCOGE EL PRONOMBRE (ELSA Y MARÍA)</div>
+
+  <!-- Instrução curta (AEE-friendly) -->
+  <div class="hint">
+    Escribe el pronombre correcto para cada persona o grupo.<br>
+    Dica: clique nos botões de pronomes para preencher 👇
+  </div>
+
+  <!-- ======================================================
+       BANCO DE PRONOMES (ajuda visual)
+       - Clique em um pronome para colar no campo que estiver selecionado (focado)
+       - Mantém tudo só aqui (sem mexer no <script> global)
+  ====================================================== -->
+  <div class="wordBank" aria-label="Banco de pronomes (ajuda)">
+
+    <!-- Singular -->
+    <button class="wbItem" type="button"
+      onclick="if(document.activeElement && document.activeElement.classList.contains('answerInput')){document.activeElement.value='YO';}">
+      YO
+    </button>
+
+    <button class="wbItem" type="button"
+      onclick="if(document.activeElement && document.activeElement.classList.contains('answerInput')){document.activeElement.value='TÚ';}">
+      TÚ
+    </button>
+
+    <button class="wbItem" type="button"
+      onclick="if(document.activeElement && document.activeElement.classList.contains('answerInput')){document.activeElement.value='ÉL';}">
+      ÉL
+    </button>
+
+    <button class="wbItem" type="button"
+      onclick="if(document.activeElement && document.activeElement.classList.contains('answerInput')){document.activeElement.value='ELLA';}">
+      ELLA
+    </button>
+
+    <!-- Plural (América Latina / geral) -->
+    <button class="wbItem" type="button"
+      onclick="if(document.activeElement && document.activeElement.classList.contains('answerInput')){document.activeElement.value='NOSOTROS';}">
+      NOSOTROS
+    </button>
+
+    <button class="wbItem" type="button"
+      onclick="if(document.activeElement && document.activeElement.classList.contains('answerInput')){document.activeElement.value='NOSOTRAS';}">
+      NOSOTRAS
+    </button>
+
+    <!-- ✅ Plural (Espanha) — você pediu -->
+    <button class="wbItem" type="button"
+      onclick="if(document.activeElement && document.activeElement.classList.contains('answerInput')){document.activeElement.value='VOSOTROS';}">
+      VOSOTROS
+    </button>
+
+    <button class="wbItem" type="button"
+      onclick="if(document.activeElement && document.activeElement.classList.contains('answerInput')){document.activeElement.value='VOSOTRAS';}">
+      VOSOTRAS
+    </button>
+
+    <!-- Plural 3ª pessoa -->
+    <button class="wbItem" type="button"
+      onclick="if(document.activeElement && document.activeElement.classList.contains('answerInput')){document.activeElement.value='ELLOS';}">
+      ELLOS
+    </button>
+
+    <button class="wbItem" type="button"
+      onclick="if(document.activeElement && document.activeElement.classList.contains('answerInput')){document.activeElement.value='ELLAS';}">
+      ELLAS
+    </button>
+  </div>
+
+  <!-- ======================================================
+       LISTA (10 itens)
+       - IDs: qf1 ... qf10
+       - GABARITO: ajustei 3 e 4 para VOSOTRAS/VOSOTROS
+  ====================================================== -->
+  <div class="answers" aria-label="Escolhe o pronome (10 itens)">
+
+    <!-- 1) Elsa -> ELLA -->
+    <div class="ansRow" id="qf1">
+      <span class="tag">1</span>
+      <input class="answerInput" id="qf1_in" placeholder="Elsa → ______" />
+      <button class="answerBtn" type="button" onclick="checkText('qf1','YO')">CHECAR</button>
+    </div>
+
+    <!-- 2) María -> ELLA -->
+    <div class="ansRow" id="qf2">
+      <span class="tag">2</span>
+      <input class="answerInput" id="qf2_in" placeholder="María → ______" />
+      <button class="answerBtn" type="button" onclick="checkText('qf2','TÚ')">CHECAR</button>
+    </div>
+
+    <!-- 3) Elsa y María -> ✅ NOSOTRAS (grupo feminino, padrão Espanha) -->
+    <div class="ansRow" id="qf3">
+      <span class="tag">3</span>
+      <input class="answerInput" id="qf3_in" placeholder="Elsa y María → ______" />
+      <button class="answerBtn" type="button" onclick="checkText('qf3','NOSOTRAS')">CHECAR</button>
+    </div>
+
+    <!-- 4) Elsa y su exmarido -> ✅ NOSOTROS (misto: mulher+homem, padrão Espanha) -->
+    <div class="ansRow" id="qf4">
+      <span class="tag">4</span>
+      <input class="answerInput" id="qf4_in" placeholder="Elsa y su exmarido → ______" />
+      <button class="answerBtn" type="button" onclick="checkText('qf4','NOSOTROS')">CHECAR</button>
+    </div>
+
+    <!-- 5) El exmarido de Elsa -> ÉL -->
+    <div class="ansRow" id="qf5">
+      <span class="tag">5</span>
+      <input class="answerInput" id="qf5_in" placeholder="El exmarido de Elsa → ______" />
+      <button class="answerBtn" type="button" onclick="checkText('qf5','ÉL')">CHECAR</button>
+    </div>
+
+    <!-- 6) La hija de Elsa -> ELLA -->
+    <div class="ansRow" id="qf6">
+      <span class="tag">6</span>
+      <input class="answerInput" id="qf6_in" placeholder="La hija de Elsa → ______" />
+      <button class="answerBtn" type="button" onclick="checkText('qf6','ELLA')">CHECAR</button>
+    </div>
+
+    <!-- 7) Los amigos de María -> ELLOS -->
+    <div class="ansRow" id="qf7">
+      <span class="tag">7</span>
+      <input class="answerInput" id="qf7_in" placeholder="Los amigos de María → ______" />
+      <button class="answerBtn" type="button" onclick="checkText('qf7','ELLOS')">CHECAR</button>
+    </div>
+
+    <!-- 8) Las hermanas de María -> ELLAS -->
+    <div class="ansRow" id="qf8">
+      <span class="tag">8</span>
+      <input class="answerInput" id="qf8_in" placeholder="Las hermanas de María → ______" />
+      <button class="answerBtn" type="button" onclick="checkText('qf8','ELLAS')">CHECAR</button>
+    </div>
+
+    <!-- 9) María y el novio de María -> VOSOTROS -->
+    <div class="ansRow" id="qf9">
+      <span class="tag">9</span>
+      <input class="answerInput" id="qf9_in" placeholder="María y el novio de María → ______" />
+      <button class="answerBtn" type="button" onclick="checkText('qf9','VOSOTROS')">CHECAR</button>
+    </div>
+
+    <!-- 10) María y sus hermanas -> VOSOTRAS -->
+    <div class="ansRow" id="qf10">
+      <span class="tag">10</span>
+      <input class="answerInput" id="qf10_in" placeholder="María y sus hermanas → ______" />
+      <button class="answerBtn" type="button" onclick="checkText('qf10','VOSOTRAS')">CHECAR</button>
+    </div>
+
+  </div>
+
+  <!-- ======================================================
+       CONTROLES
+       - “CONFERIR 10 ITENS” marca P3B quando todos estiverem certos
+       - Depois, tryFinishAll() libera o certificado (se o resto estiver feito)
+  ====================================================== -->
+  <div class="controls">
+
+    <button class="ctrlBtn" type="button"
+      onclick="speakES('Yo. Tú. Él. Ella. Vosotros. Vosotras. Ellos. Ellas.')">
+      OUVIR PRONOMES
+    </button>
+
+    <button class="ctrlBtn" type="button"
+      onclick="
+        (function(){
+          const ids=['qf1','qf2','qf3','qf4','qf5','qf6','qf7','qf8','qf9','qf10'];
+          const ok = ids.every(id => document.getElementById(id)?.classList.contains('is-right'));
+          const msg = document.getElementById('finalMsg');
+          if(ok){
+            markDone('P3B');
+            msg.textContent='✅ Perfeito! Atividade 6 concluída. Agora clique em FINALIZAR AULA.';
+            msg.style.color='var(--green)';
+          }else{
+            msg.textContent='Ainda falta corrigir alguma linha. Deixe tudo verdinho ✅';
+            msg.style.color='var(--red)';
+          }
+        })();
+      ">
+      CONFERIR 10 ITENS
+    </button>
+
+    <button class="ctrlBtn" type="button" onclick="tryFinishAll()">
+      FINALIZAR AULA
+    </button>
+
+  </div>
+
+  <div class="hint" style="margin-top:6px;">
+    ✅ Dica: use <b>CONFERIR 10 ITENS</b> e depois clique em <b>FINALIZAR AULA</b>.
+  </div>
+
+  <div class="answerMsg" id="finalMsg"></div>
+
+</div>
+
+
+  </section>
+
+</div><!-- /wrap -->
+
+<!-- =========================================================
+     ✅ SCRIPT (toda a lógica interativa)
+========================================================= -->
+<script>
+/* =========================================================
+   A) ESTADO GERAL (progresso)
+   - Total de “marcos” para liberar certificado
+   ========================================================= */
+const DONE = new Set();
+
+/* Marcos (tarefas) desta aula:
+   - P1A: aluno brincou nas cartas (manual)
+   - P1B: escolhas rápidas (6 acertos)
+   - P2A: banco de palavras correto
+   - P2B: espelho do verbo ser correto
+   - P3A: mini-história 3 itens corretos
+   - P3B: quiz final 5 itens corretos
+*/
+const REQUIRED = ["P1A","P1B","P2A","P2B","P3A","P3B"];
+
+let currentExplainES = "";
+
+/* =========================================================
+   B) UTIL: normalização
+   - remove espaços extras
+   - mantém acentos (você usa ÉL/TÚ)
+   - força UPPER
+   ========================================================= */
+function norm(s){
+  return (s || "")
+    .toString()
+    .trim()
+    .replace(/\s+/g," ")
+    .toUpperCase();
+}
+
+/* =========================================================
+   C) REGISTRO DO ALUNO
+   - esconde registro
+   - mostra páginas
+   ========================================================= */
+function saveStudent(){
+  const name = document.getElementById("studentName").value.trim();
+  const cls  = document.getElementById("studentClass").value.trim();
+  const sch  = document.getElementById("studentSchool").value.trim();
+
+  if(!name || !cls || !sch){
+    alert("Preencha NOME, TURMA e ESCOLA.");
+    return;
+  }
+
+  // salva no certificado
+  document.getElementById("certStudent").textContent = name;
+  document.getElementById("certClass").textContent   = cls;
+  document.getElementById("certSchool").textContent  = sch;
+
+  // UI
+  document.getElementById("studentRegister").style.display = "none";
+  document.getElementById("wrap").style.display = "flex";
+
+  // dica
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* =========================================================
+   D) CERTIFICADO
+   ========================================================= */
+function openCert(){
+  document.getElementById("certOverlay").style.display = "flex";
+}
+function closeCert(){
+  document.getElementById("certOverlay").style.display = "none";
+}
+
+/* =========================================================
+   E) TTS (fala em espanhol)
+   - usa SpeechSynthesis do navegador
+   ========================================================= */
+function speakES(text){
+  try{
+    if(!("speechSynthesis" in window)) return;
+
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+
+    // tenta setar um idioma espanhol (varia por máquina)
+    u.lang = "es-ES";
+    u.rate = 0.95;
+    u.pitch = 1.0;
+
+    window.speechSynthesis.speak(u);
+  }catch(e){
+    console.log("TTS não disponível:", e);
+  }
+}
+
+/* =========================================================
+   F) OVERLAY EXPLICAÇÃO DO PRONOME
+   ========================================================= */
+function openExplain(es, pt, example){
+  currentExplainES = es;
+  document.getElementById("explainES").textContent = es;
+  document.getElementById("explainPT").textContent = pt;
+  document.getElementById("explainExample").textContent = "Ex.: " + example;
+
+  document.getElementById("explainOverlay").style.display = "flex";
+  speakES(es);
+}
+function closeExplain(){
+  document.getElementById("explainOverlay").style.display = "none";
+}
+
+/* =========================================================
+   G) PROGRESSO: marcar tarefa como concluída
+   ========================================================= */
+function markDone(id){
+  DONE.add(id);
+  // feedback leve
+  console.log("DONE:", Array.from(DONE));
+}
+
+/* =========================================================
+   H) JOGO ESCOLHA RÁPIDA (P1 e P2)
+   - pickChoice(qid, valor)
+   - feedback por questão
+   ========================================================= */
+function pickChoice(qid, val){
+  const box = document.querySelector(`[data-qid="${qid}"]`);
+  if(!box) return;
+
+  const ans = box.getAttribute("data-answer");
+  const msg = document.getElementById(`msg_${qid}`);
+  const buttons = box.querySelectorAll(".choiceBtn");
+
+  if(box.getAttribute("data-locked") === "1") return;
+
+  if(norm(val) === norm(ans)){
+    buttons.forEach(b => {
+      if(norm(b.textContent) === norm(val)) b.classList.add("good");
+      b.disabled = true;
+      b.style.opacity = .75;
+    });
+
+    if(msg){
+      msg.textContent = "✅ Certo!";
+      msg.style.color = "var(--green)";
+    }
+
+    box.setAttribute("data-ok","1");
+    box.setAttribute("data-locked","1");
+    speakES(ans);
+  }else{
+    if(msg){
+      msg.textContent = "❌ Tente de novo.";
+      msg.style.color = "var(--red)";
+    }
+
+    buttons.forEach(b => {
+      if(norm(b.textContent) === norm(val)) b.classList.add("bad");
+      setTimeout(()=> b.classList.remove("bad"), 450);
+    });
+  }
+}
+
+/* =========================================================
+   I) CONCLUIR PÁGINA 1
+   - precisa 6 questões ok
+   ========================================================= */
+function checkChoicesAndFinishP1(){
+  const needed = ["q1","q2","q3","q4","q5","q6"];
+  const ok = needed.every(id => {
+    const box = document.querySelector(`[data-qid="${id}"]`);
+    return box && box.getAttribute("data-ok") === "1";
+  });
+
+  if(ok){
+    markDone("P1B");
+    alert("✅ Página 1 concluída!");
+  }else{
+    alert("Ainda falta acertar alguma questão da Página 1.");
+  }
+}
+
+/* =========================================================
+   J) BANCO DE PALAVRAS (P2A)
+   - clique no banco seleciona “palavra ativa”
+   - clique na lacuna preenche
+   ========================================================= */
+let activeWord = "";
+function selectBankWord(btn, word){
+  // remove active de todos
+  document.querySelectorAll(".wbItem").forEach(x => x.classList.remove("active"));
+  btn.classList.add("active");
+  activeWord = word;
+}
+function fillBlank(blankEl){
+  if(!activeWord) return;
+  blankEl.textContent = activeWord;
+  blankEl.classList.add("filled");
+}
+function resetBank(){
+  activeWord = "";
+  document.querySelectorAll(".wbItem").forEach(x => x.classList.remove("active"));
+  document.querySelectorAll(".blank").forEach(b => {
+    b.textContent = "";
+    b.classList.remove("filled");
+  });
+  document.getElementById("bankMsg").textContent = "";
+}
+function checkBank(){
+  const blanks = Array.from(document.querySelectorAll(".blank"));
+  let allFilled = blanks.every(b => b.textContent.trim().length > 0);
+  if(!allFilled){
+    document.getElementById("bankMsg").textContent = "Preencha todas as lacunas primeiro.";
+    document.getElementById("bankMsg").style.color = "var(--red)";
+    return;
+  }
+
+  let ok = true;
+  blanks.forEach(b => {
+    const ans = b.getAttribute("data-ans");
+    if(norm(b.textContent) !== norm(ans)) ok = false;
+  });
+
+  if(ok){
+    document.getElementById("bankMsg").textContent = "✅ Perfeito! Banco concluído.";
+    document.getElementById("bankMsg").style.color = "var(--green)";
+    markDone("P2A");
+    speakES("Muy bien.");
+  }else{
+    document.getElementById("bankMsg").textContent = "❌ Tem algo errado. Ajuste e tente novamente.";
+    document.getElementById("bankMsg").style.color = "var(--red)";
+  }
+}
+
+/* =========================================================
+   K) CONCLUIR PÁGINA 2
+   - precisa P2A (banco) e espelho (s1..s5)
+   ========================================================= */
+function checkChoicesAndFinishP2(){
+  const needed = ["s1","s2","s3","s4","s5"];
+  const okMirror = needed.every(id => {
+    const box = document.querySelector(`[data-qid="${id}"]`);
+    return box && box.getAttribute("data-ok") === "1";
+  });
+
+  // Agora verifica a sopa de letras, não mais o banco antigo
+  const wsInputs = Array.from(document.querySelectorAll(".wsIn"));
+  const okSopa = wsInputs.length > 0 && wsInputs.every(inp => inp.disabled === true);
+
+  if(!okSopa){
+    alert("Falta corrigir a Sopa de Letras (atividade 3).");
+    return;
+  }
+
+  if(!okMirror){
+    alert("Falta acertar alguma questão do Espelho (atividade 4).");
+    return;
+  }
+
+  markDone("P2A");
+  markDone("P2B");
+  alert("✅ Página 2 concluída!");
+}
+
+/* =========================================================
+   L) CHECAGEM DE TEXTO (Mini-história e Quiz)
+   - checkText(blockId, expected)
+   - pinta certo/errado pelo container #blockId
+   ========================================================= */
+function checkText(blockId, expected){
+  const row = document.getElementById(blockId);
+  const input = row.querySelector(".answerInput");
+  const val = norm(input.value);
+  const exp = norm(expected);
+
+  row.classList.remove("is-wrong","is-right");
+
+  if(val === exp){
+    row.classList.add("is-right");
+    input.value = expected; // padroniza
+    speakES(expected);
+  }else{
+    row.classList.add("is-wrong");
+  }
+
+  // checa se mini-história toda ok
+  checkMiniStoryDone();
+  // checa se quiz final todo ok
+  checkQuizFinalDone();
+}
+
+/* =========================================================
+   M) MINI-HISTÓRIA CONCLUÍDA?
+   ========================================================= */
+function checkMiniStoryDone(){
+  const ids = ["mh1","mh2","mh3"];
+  const ok = ids.every(id => document.getElementById(id).classList.contains("is-right"));
+  if(ok){
+    markDone("P3A");
+    document.getElementById("mhMsg").textContent = "✅ Mini-história concluída!";
+    document.getElementById("mhMsg").style.color = "var(--green)";
+  }else{
+    document.getElementById("mhMsg").textContent = "";
+  }
+}
+
+/* =========================================================
+   N) QUIZ FINAL CONCLUÍDO?
+   ========================================================= */
+function checkQuizFinalDone(){
+  const ids = ["qf1","qf2","qf3","qf4","qf5","qf6","qf7","qf8","qf9","qf10"];
+  const ok = ids.every(id => document.getElementById(id).classList.contains("is-right"));
+  if(ok){
+    markDone("P3B");
+    document.getElementById("finalMsg").textContent = "✅ Quiz final concluído! Já pode finalizar a aula.";
+    document.getElementById("finalMsg").style.color = "var(--green)";
+  }
+}
+
+/* =========================================================
+   O) FINALIZAR AULA
+   - se todos os marcos estiverem concluídos, abre certificado
+   ========================================================= */
+function tryFinishAll(){
+  const missing = REQUIRED.filter(x => !DONE.has(x));
+
+  if(missing.length){
+    document.getElementById("finalMsg").textContent =
+      "Ainda falta concluir: " + missing.join(", ");
+    document.getElementById("finalMsg").style.color = "var(--red)";
+    return;
+  }
+
+  document.getElementById("finalMsg").textContent = "✅ Aula concluída! Abrindo certificado...";
+  document.getElementById("finalMsg").style.color = "var(--green)";
+  openCert();
+}
+function toggleLowVision(){
+  document.body.classList.toggle("lowVision");
+}
+</script>
+
+</body>
+</html>
